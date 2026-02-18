@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El blog de la mala escritura</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul-50:#eef6ff;
+    --azul-100:#d9ecff;
+    --azul-200:#bfe0ff;
+    --azul-300:#90c9ff;
+    --azul-400:#56a8ff;
+    --azul-500:#2a7fe6;
+    --azul-600:#1e64c4;
+    --texto:#213047;
+    --texto-sec:#55647a;
+    --papel:#ffffff;
+    --bg:#f4f9ff;
+    --borde:#cfe2ff;
+    --ok:#1aa179;
+    --bad:#c0392b;
+    --sombra:0 10px 26px #00000014;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color:var(--texto);
+    background:radial-gradient(80rem 80rem at -10% -10%, #eaf3ff 0%, transparent 40%),
+               radial-gradient(80rem 80rem at 110% -10%, #eaf3ff 0%, transparent 40%),
+               var(--bg);
+    line-height:1.6;
+  }
+
+  .wrap{width:min(1100px,92vw);margin:auto}
+
+  header{
+    position:relative;
+    color:#fff;
+    padding:2.8rem 1rem 2.4rem;
+    background:
+      radial-gradient(1200px 400px at 10% 0%, #bfe0ff22, transparent 60%),
+      radial-gradient(1200px 400px at 90% 0%, #bfe0ff22, transparent 60%),
+      linear-gradient(135deg,var(--azul-300),var(--azul-400) 50%, var(--azul-500));
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:radial-gradient(#ffffff33 1px, transparent 1px);
+    background-size:18px 18px;
+    opacity:.6;
+    pointer-events:none;
+  }
+  .tag{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:#ffffff; color:#17406d; font-weight:800;
+    padding:.28rem .7rem; border-radius:999px; border:2px solid #ffffffb0;
+    box-shadow:0 6px 18px #0000001a;
+  }
+  h1{margin:.5rem 0 0; font-size:clamp(2rem,3.5vw,3rem); letter-spacing:.2px}
+  .sub{opacity:.95; margin:.4rem 0 1rem; font-weight:600}
+
+  nav{
+    display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.6rem;
+  }
+  nav a{
+    text-decoration:none; color:#0b2a4b; font-weight:800;
+    background:#ffffff1f; border:1px solid #ffffff55; color:#fff;
+    padding:.55rem .85rem; border-radius:12px; backdrop-filter: blur(3px);
+    transition:.2s ease;
+  }
+  nav a:hover{background:#fff; color:var(--azul-600)}
+  nav a.active{background:#fff; color:var(--azul-600); box-shadow:0 6px 16px #00000018}
+
+  .divider{
+    height:14px; position:relative; margin:0 auto; width:min(1100px,92vw);
+    background:repeating-linear-gradient(90deg, #ffffff00 0 14px, #90c9ff55 14px 16px);
+  }
+
+  section.paper{
+    position:relative;
+    margin:1.4rem auto;
+    width:min(1050px,92vw);
+    background:
+      linear-gradient(90deg, var(--azul-200) 72px, transparent 72px),
+      repeating-linear-gradient(#0000 0 38px, var(--azul-100) 38px 40px);
+    background-color:var(--papel);
+    border:1px solid var(--borde);
+    border-radius:16px;
+    padding:1.3rem 1.3rem 1.8rem 98px;
+    box-shadow:var(--sombra);
+  }
+  section.paper h2{
+    display:flex; align-items:center; gap:.6rem;
+    font-size:1.5rem; margin:.3rem 0 1rem;
+    border-bottom:3px solid var(--azul-400); padding-bottom:.4rem;
+  }
+  .badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:10px;
+    background:linear-gradient(135deg,var(--azul-400),var(--azul-500));
+    color:#fff; font-weight:900; box-shadow:0 6px 16px #2a7fe644;
+  }
+  h3{margin:1rem 0 .4rem; color:#143e7a}
+  p.meta{color:var(--texto-sec); font-size:.98rem}
+
+  .grid{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  article.card{
+    background:#fff; border:1px solid var(--borde); border-radius:14px; padding:1rem;
+    box-shadow:0 6px 18px #00000010; transition:.2s ease transform, .2s ease box-shadow;
+  }
+  article.card:hover{transform:translateY(-2px); box-shadow:0 10px 24px #00000014}
+  .meta{font-size:.92rem; color:var(--texto-sec); margin-bottom:.4rem}
+  .pill{display:inline-block; background:#eef6ff; color:#155bb5; padding:.22rem .6rem; border-radius:999px; font-size:.83rem; margin-right:.3rem; font-weight:700}
+
+  .q{
+    background:#fff; border:1px solid var(--borde); border-radius:12px;
+    padding:1rem; margin:.8rem 0;
+    transition:box-shadow .2s ease;
+  }
+  .q:hover{box-shadow:0 8px 20px #00000010}
+  .q b{display:block; margin-bottom:.45rem}
+  .q label{display:block; margin:.3rem 0; padding:.45rem .6rem; border:1px solid #dbe7ff; border-radius:10px; cursor:pointer}
+  .feedback{margin-top:.45rem; font-weight:800}
+  .ok{color:var(--ok)} .bad{color:var(--bad)}
+
+  .actions{display:flex; gap:.6rem; margin-top:.9rem; flex-wrap:wrap}
+  .btn{
+    background:linear-gradient(135deg,var(--azul-400),var(--azul-500));
+    color:#fff; border:none; border-radius:12px; padding:.65rem 1rem; font-weight:800; cursor:pointer;
+    box-shadow:0 10px 20px #2a7fe62a; transition:transform .12s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-1px); box-shadow:0 14px 26px #2a7fe635}
+  .btn.secondary{background:#f1f6ff; color:#17406d; border:1px solid var(--borde); box-shadow:none}
+  .btn.secondary:hover{background:#e6f0ff}
+
+  .biblio-card{
+    background:#ffffff; border:1px solid var(--borde); border-radius:16px; padding:1.2rem 1.2rem 1.4rem;
+    box-shadow:0 10px 22px #00000010; position:relative; overflow:hidden;
+  }
+  .biblio-card::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(135deg, #90c9ff22, #56a8ff1c);
+    pointer-events:none;
+  }
+  .biblio-title{display:flex; align-items:center; gap:.6rem; margin:0 0 .6rem 0; color:#164b97; font-size:1.35rem; font-weight:900}
+  .biblio-badge{display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--azul-400),var(--azul-500)); color:#fff; font-weight:900; box-shadow:0 6px 16px #2a7fe644}
+  .biblio ul{list-style:none; padding:0; margin:0; font-size:1.08rem; line-height:1.65}
+  .biblio li{position:relative; padding-left:1.8rem; margin:.45rem 0}
+  .biblio li::before{content:"📘"; position:absolute; left:0; top:0; transform:translateY(2px); font-size:1.1rem}
+  .biblio .note{margin-top:.8rem; color:#506072; font-size:1.02rem}
+
+  footer{ text-align:center; color:#6b7886; padding:2rem 1rem}
+
+  :focus-visible{outline:3px solid var(--azul-500); outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">Proyecto • Blog / Revista</span>
+    <h1>El blog de la mala escritura</h1>
+    <p class="sub">Investigación, artículos, práctica y glosario con enfoque técnico.</p>
+    <nav>
+      <a href="#investigacion" class="active">Investigación</a>
+      <a href="#articulos">Artículos</a>
+      <a href="#practica">Práctica</a>
+      <a href="#glosario">Glosario</a>
+      <a href="#bibliografia">Bibliografía</a>
+    </nav>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<main>
+
+  <section id="investigacion" class="paper">
+    <h2><span class="badge">01</span> Investigación</h2>
+
+    <h3>Introducción editorial</h3>
+    <p>
+      En la ingeniería, la escritura precisa sostiene la seguridad, los costos y el aprendizaje colectivo. Un plano
+      ambiguo, una unidad omitida o un correo técnico impreciso producen retrasos, reprocesos y, en ocasiones, riesgos.
+      Los documentos —reportes de pruebas, instructivos, bitácoras— forman parte de la solución técnica porque permiten
+      replicar, auditar y dar mantenimiento a un proceso sin depender de explicaciones orales. Persisten vicios como
+      anglicismos innecesarios, barbarismos tecnológicos, redundancias, ambigüedades y el uso incorrecto del gerundio.
+      Este sitio reúne pautas y ejemplos para reconocerlos y corregirlos con un criterio simple: escribir para que la
+      interpretación correcta sea la más rápida y evidente, priorizando trazabilidad, verificabilidad y precisión.
+    </p>
+
+    <h3>Vicios del lenguaje a estudiar</h3>
+    <ul>
+      <li>Barbarismos tecnológicos</li>
+      <li>Redundancias en documentación técnica</li>
+      <li>Ambigüedades y falta de precisión</li>
+      <li>Anglicismos innecesarios</li>
+      <li>Errores comunes</li>
+      <li>Uso incorrecto del gerundio</li>
+    </ul>
+    <p class="meta"></p>
+  </section>
+
+  <section id="articulos" class="paper">
+    <h2><span class="badge">02</span> Artículos técnicos</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Anglicismos innecesarios: cuándo evitarlos</h3>
+        <div class="meta"></div>
+        <p>
+          Los anglicismos facilitan la adopción de términos nuevos —firmware, checksum—, pero se vuelven un vicio cuando
+          sustituyen palabras precisas del español o crean barreras para personal no bilingüe. Reglas: usar español cuando
+          exista término asentado (“paro programado” por “shutdown”); definir la voz inglesa la primera vez si se mantiene;
+          evitar verbos híbridos como “matchear” y preferir “emparejar” o “hacer seguimiento”.
+        </p>
+        <span class="pill">Claridad</span><span class="pill">Accesibilidad</span>
+      </article>
+
+      <article class="card">
+        <h3>Gerundio de posterioridad y trazabilidad</h3>
+        <div class="meta"></div>
+        <p>
+          El gerundio expresa simultaneidad; usarlo para consecuencias futuras oculta responsabilidades. Mejor: “Se cambió
+          la bomba y el sistema quedó operativo tras prueba hidráulica”. Reglas: evitar gerundios de
+          posterioridad, indicar sujeto/tiempo y añadir método de verificación.
+        </p>
+        <span class="pill">Trazabilidad</span><span class="pill">Buenas prácticas</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="practica" class="paper">
+    <h2><span class="badge">03</span> Práctica</h2>
+    <p>Selecciona la opción más clara y presiona <b>Revisar</b>.</p>
+
+    <div class="q" data-correct="b">
+      <b>1) Anglicismo</b>
+      <label><input type="radio" name="q1" value="a">Hubo un shutdown del equipo.</label>
+      <label><input type="radio" name="q1" value="b">Hubo un paro del equipo.</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-correct="a">
+      <b>2) Redundancia</b>
+      <label><input type="radio" name="q2" value="a">Retira el componente.</label>
+      <label><input type="radio" name="q2" value="b">Retira totalmente por completo el componente.</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-correct="b">
+      <b>3) Gerundio incorrecto</b>
+      <label><input type="radio" name="q3" value="a">Se instaló la pieza, quedando lista mañana.</label>
+      <label><input type="radio" name="q3" value="b">Se instaló la pieza y estará lista mañana.</label>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- NUEVAS PREGUNTAS AÑADIDAS -->
+    <div class="q" data-correct="a">
+      <b>4) Ambigüedad</b>
+      <label><input type="radio" name="q4" value="a">Entregar el informe el 12/02 a las 10:00.</label>
+      <label><input type="radio" name="q4" value="b">Entregar el informe temprano.</label>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-correct="a">
+      <b>5) Unidades y precisión</b>
+      <label><input type="radio" name="q5" value="a">Ajusta el par a 10 N·m.</label>
+      <label><input type="radio" name="q5" value="b">Ajusta con fuerza media.</label>
+      <div class="feedback"></div>
+    </div>
+    <!-- FIN NUEVAS PREGUNTAS -->
+
+    <div class="actions">
+      <button class="btn" id="revisar">Revisar</button>
+      <button class="btn secondary" id="mostrar">Mostrar respuestas</button>
+      <button class="btn secondary" id="limpiar">Limpiar</button>
+    </div>
+  </section>
+
+  <section id="glosario" class="paper">
+    <h2><span class="badge">04</span> Glosario</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Anglicismo</h3>
+        Palabra tomada del inglés sin necesidad.
+      </article>
+      <article class="card">
+        <h3>Redundancia</h3>
+        Repetición de información que no aporta precisión.
+      </article>
+      <article class="card">
+        <h3>Ambigüedad</h3>
+        Enunciado con dos o más interpretaciones posibles.
+      </article>
+      <article class="card">
+        <h3>Gerundio incorrecto</h3>
+        Uso de “-ando/-endo” para expresar una consecuencia futura.
+      </article>
+    </div>
+  </section>
+
+  <section id="bibliografia" class="paper biblio">
+    <h2><span class="badge">05</span> Bibliografía</h2>
+    <div class="biblio-card">
+      <h3 class="biblio-title"><span class="biblio-badge">B</span>Referencias básicas</h3>
+     <ul>
+  <li>
+    <a href="https://dle.rae.es/" target="_blank">
+      Real Academia Española. <i>Diccionario de la lengua española</i>. RAE.
+    </a>
+  </li>
+
+  <li>
+    <a href="https://www.fundeu.es/" target="_blank">
+      Fundación del Español Urgente (FundéuRAE). Recomendaciones de uso.
+    </a>
+  </li>
+
+  <li>
+    <a href="https://owl.purdue.edu/owl/purdue_owl.html" target="_blank">
+      Manual de estilo de referencia (ejemplo: Purdue OWL).
+    </a>
+  </li>
+</ul>
+      <p class="note">Holis XD y un saludo a Jackie Chan </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 • Blog académico • Hecho por Derek Murillo y Gabriel Rodriguez
+</footer>
+
+<script>
+  const navLinks=[...document.querySelectorAll('nav a')];
+  const secciones=[...document.querySelectorAll('main section')];
+  const activar = id => navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ activar(e.target.id); }});
+  },{rootMargin:"-40% 0px -50% 0px",threshold:0.01});
+  secciones.forEach(s=>obs.observe(s));
+
+  const revisar = document.getElementById("revisar");
+  const mostrar = document.getElementById("mostrar");
+  const limpiar = document.getElementById("limpiar");
+  const preguntas = [...document.querySelectorAll(".q")];
+
+  revisar.addEventListener("click", ()=>{
+    preguntas.forEach(q=>{
+      const correcto = q.dataset.correct;
+      const elegido = q.querySelector("input:checked");
+      const fb = q.querySelector(".feedback");
+      if(!elegido){
+        fb.textContent = "Selecciona una opción.";
+        fb.className = "feedback bad";
+        return;
+      }
+      if(elegido.value === correcto){
+        fb.textContent = "✔ Correcto.";
+        fb.className = "feedback ok";
+      } else {
+        fb.textContent = "✖ Incorrecto.";
+        fb.className = "feedback bad";
+      }
+    });
+  });
+
+  mostrar.addEventListener("click", ()=>{
+    preguntas.forEach(q=>{
+      const fb = q.querySelector(".feedback");
+      fb.textContent = "Respuesta correcta: opción " + q.dataset.correct.toUpperCase();
+      fb.className = "feedback ok";
+    });
+  });
+
+  limpiar.addEventListener("click", ()=>{
+    preguntas.forEach(q=>{
+      q.querySelectorAll("input").forEach(r=>r.checked=false);
+      const fb=q.querySelector(".feedback");
+      fb.textContent="";
+      fb.className="feedback";
+    });
+  });
+</script>
+
+</body>
+</html>
